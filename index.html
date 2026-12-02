@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>✦ TaskFlow</h1>
+        </div>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <nav>
+            <a href="#" class="active">▦ Dashboard</a>
+            <a href="#tasks">✓ My Tasks</a>
+            <a href="#myDay">☀ My Day</a>
+            <a href="#upcomingTasks">▣ Upcoming</a>
+        </nav>
+
+        <p class="menu-title">ORGANIZE</p>
+
+        <nav>
+           <a href="#calendar">▦ Calendar</a>
+            <a href="#myNotes">▤ My Notes</a>
+            <a href="#focusTimer">◷ Focus Timer</a>
+        </nav>
+
+        <p class="menu-title">INSIGHTS</p>
+
+        <nav>
+            <a href="#analytics">▥ Analytics</a>
+            <a href="#settings">⚙ Settings</a>
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <section class="top-header">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Let's make today productive.</p>
+            </div>
+
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </section>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="welcome-banner">
+            <p>YOUR PRODUCTIVITY SPACE</p>
+            <h1>Stay focused.<br>Get things done.</h1>
+            <p>Organize your day and achieve your goals one task at a time.</p>
+        </section>
+
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard">
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <p id="totalTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Active Tasks</h3>
+                <p id="activeTasks">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <p id="completedTasks">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- ADD TASK SECTION -->
+        <section class="content-card">
+
+            <h2>Quick Add Task</h2>
+
+            <form class="task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What needs to be done?"
+                    required
+                >
+
+                <select id="category">
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Projects">Projects</option>
+                </select>
+
+                <select id="priority">
+                    <option value="Low">Low Priority</option>
+                    <option value="Medium" selected>Medium Priority</option>
+                    <option value="High">High Priority</option>
+                </select>
+
+                <input type="date" id="dueDate">
+
+                <button type="submit" id="addTaskBtn">
+                    + Add Task
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- TASK LIST SECTION -->
+        <section class="content-card" id="tasks">
+
+            <h2>My Tasks</h2>
+
+            <!-- SEARCH -->
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search your tasks..."
+                >
+            </div>
+
+
+            <!-- CATEGORY FILTER -->
+            <div class="category-filter">
+
+                <label for="categoryFilter">
+                    Filter by Category:
+                </label>
+
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Projects">Projects</option>
+                </select>
+
+            </div>
+
+
+            <!-- TASK STATUS FILTER -->
+            <div class="filters">
+
+                <button class="active" data-filter="All">
+                    All
+                </button>
+
+                <button data-filter="Active">
+                    Active
+                </button>
+
+                <button data-filter="Completed">
+                    Completed
+                </button>
+
+            </div>
+
+
+            <!-- TASK DISPLAY -->
+            <div id="taskList"></div>
+
+        </section>
+        <!-- FOCUS TIMER SECTION -->
+
+<section class="content-card" id="focusTimer">
+
+    <h2>⏱ Focus Timer</h2>
+
+    <p>Stay focused and make every minute count.</p>
+
+    <div class="timer-container">
+
+        <div class="timer-display" id="timerDisplay">
+            25:00
+        </div>
+
+        <p id="timerStatus">Ready to focus?</p>
+
+        <div class="timer-buttons">
+
+            <button id="startTimer">Start</button>
+
+            <button id="pauseTimer">Pause</button>
+
+            <button id="resetTimer">Reset</button>
+
+        </div>
+
+        <div class="timer-modes">
+
+            <button class="timer-mode active" data-time="25">
+                Focus 25 min
+            </button>
+
+            <button class="timer-mode" data-time="5">
+                Short Break 5 min
+            </button>
+
+            <button class="timer-mode" data-time="15">
+                Long Break 15 min
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- MY NOTES SECTION -->
+
+<section class="content-card" id="myNotes">
+
+    <h2>📝 My Notes</h2>
+
+    <p>Write down your thoughts and important ideas.</p>
+
+    <div class="notes-container">
+
+        <input
+            type="text"
+            id="noteTitle"
+            placeholder="Enter note title..."
+        >
+
+        <textarea
+            id="noteContent"
+            placeholder="Write your notes here..."
+            rows="5"
+        ></textarea>
+
+        <button id="saveNoteBtn">
+            + Save Note
+        </button>
+
+    </div>
+
+    <div id="notesList" class="notes-list">
+
+        <p class="empty-message">
+            No notes yet. Create your first note!
+        </p>
+
+    </div>
+
+</section>
+<!-- CALENDAR SECTION -->
+
+<section class="content-card" id="calendar">
+
+    <h2>📅 My Calendar</h2>
+
+    <p>View your tasks and manage your schedule.</p>
+
+    <div class="calendar-container">
+
+        <div class="calendar-header">
+
+            <button id="prevMonth">❮</button>
+
+            <h3 id="calendarMonth">December 2026</h3>
+
+            <button id="nextMonth">❯</button>
+
+        </div>
+
+        <div class="calendar-weekdays">
+            <div>Sun</div>
+            <div>Mon</div>
+            <div>Tue</div>
+            <div>Wed</div>
+            <div>Thu</div>
+            <div>Fri</div>
+            <div>Sat</div>
+        </div>
+
+        <div class="calendar-days" id="calendarDays">
+        </div>
+
+    </div>
+
+</section>
+<!-- MY DAY SECTION -->
+
+<section class="content-card" id="myDay">
+
+    <h2>☀️ My Day</h2>
+
+    <p>Focus on what needs to be done today.</p>
+
+    <div class="daily-progress">
+
+        <div class="progress-info">
+            <span>Today's Progress</span>
+            <span id="dailyProgressText">0%</span>
+        </div>
+
+        <div class="progress-bar">
+            <div id="dailyProgressFill"></div>
+        </div>
+
+    </div>
+
+    <div class="daily-stats">
+
+        <div class="daily-stat-card">
+            <h3>Today's Tasks</h3>
+            <p id="todayTotal">0</p>
+        </div>
+
+        <div class="daily-stat-card">
+            <h3>Pending</h3>
+            <p id="todayPending">0</p>
+        </div>
+
+        <div class="daily-stat-card">
+            <h3>Completed</h3>
+            <p id="todayCompleted">0</p>
+        </div>
+
+    </div>
+
+    <div class="today-task-list">
+
+        <h3>Today's Schedule</h3>
+
+        <div id="todayTaskList">
+            <p class="empty-message">
+                No tasks scheduled for today.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+<!-- UPCOMING TASKS SECTION -->
+
+<section class="content-card" id="upcomingTasks">
+
+    <h2>📅 Upcoming Tasks</h2>
+
+    <p>Stay prepared for your future deadlines.</p>
+
+    <div class="upcoming-summary">
+
+        <div>
+            <h3 id="upcomingTotal">0</h3>
+            <p>Upcoming Tasks</p>
+        </div>
+
+        <div>
+            <h3 id="upcomingHigh">0</h3>
+            <p>High Priority</p>
+        </div>
+
+    </div>
+
+    <div class="upcoming-task-list" id="upcomingTaskList">
+
+        <p class="empty-message">
+            No upcoming tasks available.
+        </p>
+
+    </div>
+
+</section>
+<!-- ANALYTICS DASHBOARD -->
+
+<section class="content-card" id="analytics">
+
+    <h2>📊 Productivity Analytics</h2>
+
+    <p>Track your productivity and understand your performance.</p>
+
+    <!-- OVERVIEW CARDS -->
+
+    <div class="analytics-overview">
+
+        <div class="analytics-card">
+            <h3>Total Tasks</h3>
+            <p id="analyticsTotal">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completed Tasks</h3>
+            <p id="analyticsCompleted">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Pending Tasks</h3>
+            <p id="analyticsPending">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Completion Rate</h3>
+            <p id="completionRate">0%</p>
+        </div>
+
+    </div>
+
+    <!-- PRODUCTIVITY PROGRESS -->
+
+    <div class="analytics-section">
+
+        <h3>Overall Productivity</h3>
+
+        <div class="progress-bar">
+            <div id="analyticsProgress"></div>
+        </div>
+
+    </div>
+
+    <!-- CATEGORY ANALYSIS -->
+
+    <div class="analytics-section">
+
+        <h3>Category-wise Analysis</h3>
+
+        <div id="categoryAnalytics"></div>
+
+    </div>
+
+    <!-- PRIORITY ANALYSIS -->
+
+    <div class="analytics-section">
+
+        <h3>Priority-wise Analysis</h3>
+
+        <div id="priorityAnalytics"></div>
+
+    </div>
+
+</section>
+<!-- SETTINGS SECTION -->
+
+<section class="content-card" id="settings">
+
+    <h2>⚙️ Settings</h2>
+
+    <p>Manage your profile and application preferences.</p>
+
+    <!-- PROFILE SETTINGS -->
+
+    <div class="settings-section">
+
+        <h3>👤 Profile Settings</h3>
+
+        <label for="profileName">Your Name</label>
+
+        <input
+            type="text"
+            id="profileName"
+            placeholder="Enter your name"
+            value="Yamini"
+        >
+
+        <button id="saveProfileBtn">Save Profile</button>
+
+    </div>
+
+
+    <!-- THEME SETTINGS -->
+
+    <div class="settings-section">
+
+        <h3>🎨 Appearance</h3>
+
+        <label for="settingsTheme">Choose Theme</label>
+
+        <select id="settingsTheme">
+
+            <option value="light">Light Mode</option>
+
+            <option value="dark">Dark Mode</option>
+
+        </select>
+
+    </div>
+
+
+    <!-- DATA MANAGEMENT -->
+
+    <div class="settings-section">
+
+        <h3>💾 Data Management</h3>
+
+        <p>Keep a backup of your TaskFlow data.</p>
+
+        <div class="settings-buttons">
+
+            <button id="exportDataBtn">
+                Export Backup
+            </button>
+
+            <button id="importDataBtn">
+                Import Backup
+            </button>
+
+            <input
+                type="file"
+                id="importFile"
+                accept=".json,application/json"
+                hidden
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- RESET SETTINGS -->
+
+    <div class="settings-section danger-zone">
+
+        <h3>⚠️ Reset Application</h3>
+
+        <p>Delete all saved tasks and notes from this browser.</p>
+
+        <button id="resetAppBtn">
+            Reset All Data
+        </button>
+
+    </div>
+
+</section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            TaskFlow © 2026 | Built for Productivity
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
